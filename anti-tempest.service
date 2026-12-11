@@ -1,0 +1,16 @@
+[Unit]
+Description=Anti-TEMPEST EMSEC Mitigation Daemon for Local LLMs
+After=network.target
+
+[Service]
+Type=simple
+# change path
+ExecStart=/opt/anti-tempest-poc/anti_tempest
+Restart=always
+RestartSec=5
+# Root
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target
